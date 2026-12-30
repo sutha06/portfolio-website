@@ -82,7 +82,7 @@ const About = () => {
           </h1>
 
           <p className="about-description">
-            I am seeking an Entry-Level / Internship in IT Support / System
+            I am seeking an Entry-Level Role in IT Support / System
             Administration. My strong foundational interest covers networking,
             operating systems, configuration management, and cloud technologies.
             I enjoy working with new technologies and am eager to apply my
