@@ -32,19 +32,12 @@ const ScrollReveal = ({
     const el = containerRef.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    // Blur is expensive to redraw and makes phones stutter, and finger
-    // scrolling needs a quicker follow than the mouse wheel does
-    const isTouch = window.matchMedia("(hover: none)").matches;
-    const blur = enableBlur && !isTouch;
-
     const ctx = gsap.context(() => {
       const scrollTrigger = {
         trigger: el,
         start: "top bottom",
         end,
-        scrub: isTouch ? 0.6 : 3,
+        scrub: 3,
       };
 
       gsap.fromTo(
@@ -58,13 +51,13 @@ const ScrollReveal = ({
         {
           opacity: baseOpacity,
           y: 20,
-          ...(blur && { filter: `blur(${blurStrength}px)` }),
+          ...(enableBlur && { filter: `blur(${blurStrength}px)` }),
         },
         {
           ease: "none",
           opacity: 1,
           y: 0,
-          ...(blur && { filter: "blur(0px)" }),
+          ...(enableBlur && { filter: "blur(0px)" }),
           stagger: 0.05,
           scrollTrigger: { ...scrollTrigger },
         }
