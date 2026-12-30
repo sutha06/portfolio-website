@@ -33,7 +33,7 @@ const Card = () => {
 
         <div className="card-info">
           <h1>Suthakaran Siva</h1>
-          <p className="card-job">Linux System Administration</p>
+          <p className="card-job">System Administrator</p>
           <p className="card-location">Toronto, Ontario, Canada</p>
         </div>
 
