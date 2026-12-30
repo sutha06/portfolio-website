@@ -33,17 +33,18 @@ const certifications = [
       "https://www.credly.com/badges/d4390f6d-0281-4d46-bba9-3df94f129464/public_url",
   },
   {
+    title: "CompTIA Network+ Certificate",
+    image: "/images/network.png",
+    status: "Completed",
+    date: "November 2026",
+    credentialUrl:
+      "https://www.credly.com/badges/fda3fde1-d697-4423-94df-fecbf088b239/public_url",
+  },
+  {
     title: "RedHat Certified System Administrator (RHCSA) Certificate",
     image: "/images/redhat.png",
     status: "In Progress",
     date: "Expected December 2025",
-    credentialUrl: null,
-  },
-  {
-    title: "CompTIA Network+ Certificate",
-    image: "/images/network.png",
-    status: "In Progress",
-    date: "Expected January 2026",
     credentialUrl: null,
   },
   {
