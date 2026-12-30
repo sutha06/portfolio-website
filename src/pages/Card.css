@@ -196,3 +196,16 @@
   font-size: 0.9rem;
   opacity: 0.5;
 }
+
+/* Match the area behind the phone's browser bars to the card */
+html:has(.card-page),
+body:has(.card-page) {
+  background-color: #171313;
+}
+
+@media (prefers-color-scheme: light) {
+  html:has(.card-page),
+  body:has(.card-page) {
+    background-color: #f2f2f2;
+  }
+}
