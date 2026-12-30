@@ -53,8 +53,9 @@ const Card = () => {
           <p>
             I'm Sutha, a Computer Science student passionate about System
             Administration. With a strong foundation in networking, operating
-            systems, and cloud technologies, I'm actively seeking entry-level roles where I can apply my technical skills,
-            solve real-world problems, and contribute to impactful projects.
+            systems, and cloud technologies, I'm actively seeking a role where I
+            can use my technical skills to solve real-world problems and
+            contribute to impactful projects.
           </p>
         </section>
 

@@ -82,12 +82,12 @@ const About = () => {
           </h1>
 
           <p className="about-description">
-            I am seeking an Entry-Level Role in IT Support / System
-            Administration. My strong foundational interest covers networking,
+            I am seeking a role in IT Support / System Administration where I can
+            use my skills to solve real problems and keep systems running
+            smoothly. My strong foundational interest covers networking,
             operating systems, configuration management, and cloud technologies.
-            I enjoy working with new technologies and am eager to apply my
-            practical skills to solve problems and grow within a professional
-            environment.
+            I enjoy working with new technologies and am eager to keep growing
+            within a professional environment.
           </p>
 
           <DotExpandButton href={RESUME} text="View Resume" />
