@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="SC-300">
+  <path d="M100 10l74 26v60c0 46-30 76-74 94-44-18-74-48-74-94V36z" fill="#1d2430" stroke="#5b8def" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="none" stroke="#fefefe" stroke-width="6" stroke-linecap="round">
+    <circle cx="100" cy="62" r="14"/>
+    <path d="M74 100c3-14 13-20 26-20s23 6 26 20"/>
+  </g>
+  <text x="100" y="139" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="700" font-size="28" fill="#fefefe">SC-300</text>
+</svg>

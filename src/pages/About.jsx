@@ -41,17 +41,17 @@ const certifications = [
       "https://www.credly.com/badges/fda3fde1-d697-4423-94df-fecbf088b239/public_url",
   },
   {
-    title: "RedHat Certified System Administrator (RHCSA) Certificate",
-    image: "/images/redhat.png",
+    title: "SC-300: Microsoft Identity and Access Administrator",
+    image: "/images/sc300.svg",
     status: "In Progress",
-    date: "Expected December 2025",
+    date: "Expected January 2027",
     credentialUrl: null,
   },
   {
-    title: "Microsoft Azure Administrator Certificate",
-    image: "/images/azure.png",
+    title: "RedHat Certified System Administrator (RHCSA) Certificate",
+    image: "/images/redhat.png",
     status: "In Progress",
-    date: "January 2026",
+    date: "Expected April 2027",
     credentialUrl: null,
   },
 ];
