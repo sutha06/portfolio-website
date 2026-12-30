@@ -51,7 +51,8 @@ function Navbar({ showLinks = true, showHome = false }) {
       )}
 
       <div className="navbar-copyright">
-        <span>© / {new Date().getFullYear()}</span>
+        {/* 2027 for now, then moves up by itself each new year */}
+        <span>© / {Math.max(2027, new Date().getFullYear())}</span>
       </div>
     </nav>
   );
