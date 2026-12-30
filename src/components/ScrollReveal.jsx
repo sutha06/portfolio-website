@@ -7,122 +7,78 @@ gsap.registerPlugin(ScrollTrigger);
 
 const ScrollReveal = ({
   children,
-  scrollContainerRef,
   enableBlur = true,
   baseOpacity = 0.1,
   baseRotation = 0,
   blurStrength = 4,
-  containerClassName = "",
-  textClassName = "",
-  rotationEnd = "top center+=30%",
-  wordAnimationEnd = "top center+=30%",
+  end = "top center+=30%",
 }) => {
   const containerRef = useRef(null);
 
   const splitText = useMemo(() => {
     const text = typeof children === "string" ? children : "";
-    return text.split(/(\s+)/).map((word, index) => {
-      if (word.match(/^\s+$/)) return word;
-      return (
+    return text.split(/(\s+)/).map((word, index) =>
+      /^\s+$/.test(word) ? (
+        word
+      ) : (
         <span className="word" key={index}>
           {word}
         </span>
-      );
-    });
+      )
+    );
   }, [children]);
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const scroller =
-      scrollContainerRef && scrollContainerRef.current
-        ? scrollContainerRef.current
-        : window;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Fade up animation for the container
-    gsap.fromTo(
-      el,
-      {
-        transformOrigin: "0% 50%",
-        rotate: baseRotation,
-        y: 50,
-      },
-      {
-        ease: "none",
-        rotate: 0,
-        y: 0,
-        scrollTrigger: {
-          trigger: el,
-          scroller,
-          start: "top bottom",
-          end: rotationEnd,
-          scrub: 3,
-        },
-      }
-    );
+    // Blur is expensive to redraw and makes phones stutter, and finger
+    // scrolling needs a quicker follow than the mouse wheel does
+    const isTouch = window.matchMedia("(hover: none)").matches;
+    const blur = enableBlur && !isTouch;
 
-    const wordElements = el.querySelectorAll(".word");
+    const ctx = gsap.context(() => {
+      const scrollTrigger = {
+        trigger: el,
+        start: "top bottom",
+        end,
+        scrub: isTouch ? 0.6 : 3,
+      };
 
-    // Fade in words from bottom
-    gsap.fromTo(
-      wordElements,
-      {
-        opacity: baseOpacity,
-        willChange: "opacity",
-        y: 20,
-      },
-      {
-        ease: "none",
-        opacity: 1,
-        y: 0,
-        stagger: 0.05,
-        scrollTrigger: {
-          trigger: el,
-          scroller,
-          start: "top bottom",
-          end: wordAnimationEnd,
-          scrub: 3,
-        },
-      }
-    );
-
-    if (enableBlur) {
       gsap.fromTo(
-        wordElements,
-        { filter: `blur(${blurStrength}px)` },
+        el,
+        { transformOrigin: "0% 50%", rotate: baseRotation, y: 50 },
+        { ease: "none", rotate: 0, y: 0, scrollTrigger: { ...scrollTrigger } }
+      );
+
+      gsap.fromTo(
+        el.querySelectorAll(".word"),
+        {
+          opacity: baseOpacity,
+          y: 20,
+          ...(blur && { filter: `blur(${blurStrength}px)` }),
+        },
         {
           ease: "none",
-          filter: "blur(0px)",
+          opacity: 1,
+          y: 0,
+          ...(blur && { filter: "blur(0px)" }),
           stagger: 0.05,
-          scrollTrigger: {
-            trigger: el,
-            scroller,
-            start: "top bottom",
-            end: wordAnimationEnd,
-            scrub: 3,
-          },
+          scrollTrigger: { ...scrollTrigger },
         }
       );
-    }
+    }, el);
 
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, [
-    scrollContainerRef,
-    enableBlur,
-    baseRotation,
-    baseOpacity,
-    rotationEnd,
-    wordAnimationEnd,
-    blurStrength,
-  ]);
+    // Only cleans up this line's animations, not every one on the page
+    return () => ctx.revert();
+  }, [enableBlur, baseRotation, baseOpacity, end, blurStrength]);
 
   return (
-    <h2 ref={containerRef} className={`scroll-reveal ${containerClassName}`}>
-      <p className={`scroll-reveal-text ${textClassName}`}>{splitText}</p>
-    </h2>
+    <div ref={containerRef} className="scroll-reveal">
+      {splitText}
+    </div>
   );
 };
 

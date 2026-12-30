@@ -7,7 +7,7 @@ const DotExpandButton = ({ href, text = "Hover this link" }) => {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex h-10 items-center gap-2 rounded-full bg-neutral-200 pl-3 pr-4 transition-all duration-300 ease-in-out hover:bg-black hover:pl-2 hover:text-white active:bg-neutral-700"
+      className="group flex h-10 items-center gap-2 whitespace-nowrap rounded-full bg-neutral-200 pl-3 pr-4 text-neutral-900 transition-all duration-300 ease-in-out hover:bg-black hover:pl-2 hover:text-white active:bg-neutral-700"
       style={{
         textDecoration: "none",
         width: "fit-content",

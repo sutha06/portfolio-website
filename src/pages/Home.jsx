@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
 import FlowingMenu from "../components/FlowingMenu";
 import Navbar from "../components/NavBar";
 import transition from "../components/Transition";
+import "./Home.css";
 
-const demoItems = [
+const menuItems = [
   {
     link: "/about",
     text: "SUTHA",
@@ -27,9 +29,12 @@ const demoItems = [
 
 const Home = () => {
   return (
-    <div style={{ width: "100%", minHeight: "100vh", background: "#171717" }}>
+    <div className="page">
       <Navbar showHome={false} />
-      <FlowingMenu items={demoItems} />
+      <FlowingMenu items={menuItems} />
+      <Link to="/card" className="home-card-link">
+        Business card →
+      </Link>
     </div>
   );
 };

@@ -1,0 +1,116 @@
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7rem clamp(3rem, 9vw, 9rem) clamp(3rem, 5vw, 6rem)
+    clamp(3rem, 8vw, 8rem);
+}
+
+.contact-message {
+  align-self: center;
+  text-transform: uppercase;
+}
+
+.contact-title {
+  font-size: clamp(4rem, min(10vw, 20svh), 10rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+.contact-text,
+.contact-details {
+  font-size: clamp(0.9rem, 1.3vw, 1.3rem);
+}
+
+.contact-text {
+  line-height: 1.8;
+  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+.contact-details p + p {
+  margin-top: 0.5rem;
+}
+
+.contact-details span {
+  color: var(--grey);
+}
+
+.contact-details a {
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease;
+}
+
+.contact-details a:hover {
+  color: var(--grey);
+}
+
+.contact-socials {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(0.8rem, 1.5vw, 2rem);
+}
+
+.flip-link {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: clamp(2.5rem, 5.5vw, 7rem);
+  line-height: 1;
+}
+
+.flip-row {
+  display: block;
+}
+
+.flip-row--under {
+  position: absolute;
+  inset: 0;
+}
+
+.flip-letter {
+  display: inline-block;
+}
+
+/* Narrow screens: message on top, big links underneath */
+@media (max-width: 860px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 3.5rem;
+    padding: 6.5rem var(--gutter) max(2.5rem, env(safe-area-inset-bottom));
+  }
+
+  .contact-title {
+    font-size: clamp(4rem, min(21vw, 15svh), 9rem);
+    line-height: 1.05;
+  }
+
+  .contact-text,
+  .contact-details {
+    font-size: clamp(0.9rem, 0.75rem + 0.7vw, 1.15rem);
+  }
+
+  .contact-details span {
+    display: block;
+  }
+
+  .contact-details p + p {
+    margin-top: 1rem;
+  }
+
+  .wide-only {
+    display: none;
+  }
+
+  .flip-link {
+    font-size: clamp(2.4rem, 11vw, 5rem);
+  }
+}

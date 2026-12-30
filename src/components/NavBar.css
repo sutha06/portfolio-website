@@ -6,14 +6,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: clamp(1.5rem, 3vw, 3rem) clamp(2rem, 5vw, 5rem);
+  gap: 0.75rem;
+  padding: var(--nav-pad) var(--gutter);
   z-index: 1000;
-  background: transparent;
-  max-width: 100%;
-  box-sizing: border-box;
 }
 
-.navbar-logo {
+.navbar-logo,
+.navbar-copyright {
   flex-shrink: 0;
 }
 
@@ -22,22 +21,8 @@
   align-items: center;
 }
 
-.home-link {
-  color: #fefefe;
-  text-decoration: none;
-  font-size: clamp(1rem, 1.8vw, 1.8rem);
-  font-weight: 500;
-  font-family: "Montserrat", sans-serif;
-  letter-spacing: 0.1em;
-  transition: opacity 0.3s;
-}
-
-.home-link:hover {
-  opacity: 0.7;
-}
-
 .navbar-logo img {
-  height: clamp(60px, 12vw, 120px);
+  height: var(--logo-h);
   width: auto;
   object-fit: contain;
   transition: opacity 0.3s ease;
@@ -47,54 +32,85 @@
   opacity: 0.8;
 }
 
+.home-link {
+  color: var(--white);
+  font-size: clamp(1rem, 1.8vw, 1.8rem);
+  letter-spacing: 0.1em;
+  transition: opacity 0.3s;
+  /* bigger tap area without moving the text */
+  padding: 0.75rem;
+  margin: -0.75rem;
+}
+
+.home-link:hover {
+  opacity: 0.7;
+}
+
 .navbar-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  gap: clamp(0.9rem, 4vw, 4rem);
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
 }
 
 .nav-link {
-  color: #b5b5b5;
-  text-decoration: none;
+  color: var(--grey);
   font-size: clamp(0.85rem, 1.5vw, 1.5rem);
-  font-weight: 500;
-  font-family: "Montserrat", sans-serif;
   letter-spacing: 0.1em;
   transition: color 0.3s;
   white-space: nowrap;
+  padding-block: 0.75rem;
 }
 
 .nav-link:hover {
-  color: #fefefe;
-}
-
-.navbar-copyright {
-  flex-shrink: 0;
+  color: var(--white);
 }
 
 .navbar-copyright span {
-  color: #fefefe;
-  font-size: clamp(0.9rem, 1.6vw, 1.6rem);
-  font-weight: 300;
-  font-family: "Montserrat", sans-serif;
+  color: var(--white);
+  font-size: clamp(0.85rem, 1.6vw, 1.6rem);
   letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
-/* Mobile adjustments - only for layout changes */
-@media (max-width: 480px) {
-  .navbar {
-    flex-wrap: wrap;
+/* On narrow screens text scrolls right under the navbar, so fade it out there */
+@media (max-width: 900px) {
+  .navbar--inner::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -1.25rem;
+    z-index: -1;
+    background: linear-gradient(var(--bg) 65%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
   }
 
+  .navbar--scrolled::before {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 600px) {
   .navbar-links {
     position: static;
     transform: none;
-    flex: 1;
-    justify-content: center;
-    margin: 0 0.5rem;
+  }
+
+  .nav-link {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .navbar:not(.navbar--inner) .navbar-copyright span {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 345px) {
+  .navbar:not(.navbar--inner) .navbar-copyright {
+    display: none;
   }
 }

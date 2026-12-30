@@ -1,9 +1,23 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { GITHUB, LABEX, LINKEDIN } from "../links";
 import "./NavBar.css";
 
 function Navbar({ showLinks = true, showHome = false }) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <nav className="navbar">
+    <nav
+      className={`navbar ${showHome ? "navbar--inner" : ""} ${
+        scrolled ? "navbar--scrolled" : ""
+      }`}
+    >
       <div className="navbar-logo">
         {showHome ? (
           <Link to="/" className="home-link">
@@ -18,35 +32,26 @@ function Navbar({ showLinks = true, showHome = false }) {
 
       {showLinks && !showHome && (
         <div className="navbar-links">
-          <a
-            href="https://github.com/sutha06"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link"
-          >
-            GITHUB
-          </a>
-          <a
-            href="https://labex.io/users/suthakaran-siva-01096458?tab=skilltrees"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link"
-          >
-            LABEX
-          </a>
-          <a
-            href="https://www.linkedin.com/in/suthasiv/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="nav-link"
-          >
-            LINKEDIN
-          </a>
+          {[
+            ["GITHUB", GITHUB],
+            ["LABEX", LABEX],
+            ["LINKEDIN", LINKEDIN],
+          ].map(([name, href]) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+            >
+              {name}
+            </a>
+          ))}
         </div>
       )}
 
       <div className="navbar-copyright">
-        <span>© / 2025</span>
+        <span>© / {new Date().getFullYear()}</span>
       </div>
     </nav>
   );

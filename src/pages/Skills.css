@@ -1,0 +1,78 @@
+.skills-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem var(--gutter) 8rem;
+}
+
+.skills-title {
+  font-size: clamp(2.6rem, 8vw + 0.6rem, 6rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #fefefe 0%, #b5b5b5 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.skills-subtitle {
+  font-size: clamp(1rem, 0.85rem + 0.4vw, 1.2rem);
+  line-height: 1.8;
+  color: var(--grey);
+  max-width: 700px;
+  text-wrap: balance;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--grey);
+  animation: bounce 2s infinite;
+  transition: opacity 0.5s ease;
+}
+
+.skills-list-section {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 4rem var(--gutter) 30vh clamp(1.25rem, 21vw - 4.5rem, 16rem);
+  overflow-x: clip;
+}
+
+.skill-group {
+  margin-bottom: 4rem;
+}
+
+.category-title {
+  font-size: clamp(0.75rem, 0.7rem + 0.15vw, 0.9rem);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--grey);
+  margin-bottom: 2rem;
+}
+
+.skill-item {
+  display: inline-block;
+  max-width: 100%;
+  cursor: default;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+  .skill-item:hover {
+    text-shadow: 0 0 8px rgba(254, 254, 254, 0.2);
+    transform: translateX(10px);
+  }
+}

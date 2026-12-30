@@ -1,0 +1,186 @@
+.about-photo {
+  /* grows smoothly from 40% to 50% of the screen */
+  --photo-w: clamp(40vw, 74.6vw - 354px, 50vw);
+
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: var(--photo-w);
+  height: 100vh;
+  z-index: 1;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Light shade at the top so HOME stays readable over the photo */
+.about-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 10rem;
+  background: linear-gradient(rgba(23, 23, 23, 0.5), transparent);
+}
+
+.about-content {
+  margin-left: clamp(40vw, 74.6vw - 354px, 50vw);
+  padding: clamp(4rem, 6.5vw, 6rem) clamp(2rem, 5.5vw, 5rem);
+}
+
+/* Text inside is sized from this column's width, so the name always fits */
+.about-intro,
+.certs {
+  container-type: inline-size;
+}
+
+.about-intro {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-label {
+  font-size: clamp(0.85rem, 0.55rem + 0.5vw, 1.3rem);
+  letter-spacing: 0.2em;
+  margin-bottom: 3rem;
+  text-align: right;
+  color: var(--grey);
+}
+
+.about-title {
+  font-size: clamp(2rem, 12.6cqi, 5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: clamp(1.5rem, 6cqi, 3rem);
+}
+
+.about-description {
+  font-size: clamp(1rem, 0.6rem + 0.65vw, 1.5rem);
+  line-height: 1.8;
+  margin-bottom: clamp(2rem, 6cqi, 3rem);
+}
+
+/* ---- Certifications ---- */
+.certs {
+  margin-top: 4rem;
+}
+
+.cert-title {
+  font-size: clamp(1.6rem, 6.5cqi, 3rem);
+  margin-bottom: clamp(1.5rem, 6cqi, 3rem);
+}
+
+.cert-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 6cqi, 3rem);
+}
+
+.cert-card {
+  background: rgba(254, 254, 254, 0.05);
+  border: 1px solid rgba(181, 181, 181, 0.2);
+  border-radius: 16px;
+  padding: clamp(1.75rem, 7cqi, 3rem) clamp(1.25rem, 7cqi, 3rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+  will-change: transform, opacity;
+}
+
+.cert-image {
+  width: clamp(130px, 36cqi, 220px);
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.cert-card-title {
+  font-size: clamp(1.1rem, 4cqi, 1.6rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.cert-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: clamp(0.9rem, 2.8cqi, 1rem);
+  color: var(--grey);
+}
+
+.cert-status {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  background: rgba(59, 130, 246, 0.2);
+  color: #3b82f6;
+}
+
+.cert-status--done {
+  background: rgba(34, 197, 94, 0.2);
+  color: #22c55e;
+}
+
+.cert-credential {
+  text-decoration: underline;
+  padding: 0.5rem;
+}
+
+.scroll-up {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: fit-content;
+  margin: 6rem auto 0;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.scroll-up svg {
+  animation: bounce 2s infinite;
+}
+
+/* ---- Upright tablets and phones: photo on top, text below ---- */
+@media (max-width: 900px) and (orientation: portrait), (max-width: 600px) {
+  .about-photo {
+    position: relative;
+    width: 100%;
+    height: min(62vh, 110vw);
+    height: min(62svh, 110vw);
+  }
+
+  .about-photo img {
+    object-position: center 15%;
+  }
+
+  .about-content {
+    margin-left: 0;
+    padding: 2.5rem var(--gutter) 3rem;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .about-intro {
+    min-height: 0;
+  }
+
+  .about-label {
+    margin-bottom: 1.5rem;
+  }
+
+  .scroll-up {
+    margin-top: 3rem;
+  }
+}
